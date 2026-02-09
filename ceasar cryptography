@@ -1,0 +1,29 @@
+print("Caesar Cipher Definition:")
+print("The Caesar cipher is a simple substitution cipher where each letter")
+print("in a message is shifted a fixed number of positions up or down")
+print("the alphabet. It is used for basic encryption and decryption.")
+print("Non-alphabetic characters remain unchanged.\n")
+
+
+def caesar_cipher(text, shift, mode="encrypt"):
+    result = ""
+    
+    if mode == "decrypt":
+        shift = -shift
+
+    for char in text:
+        if char.isalpha():
+            base = ord('A') if char.isupper() else ord('a')
+            result += chr((ord(char) - base + shift) % 26 + base)
+        else:
+            result += char 
+
+    return result
+
+message = input("Enter your message: ")
+shift = int(input("Enter shift value: "))
+mode = input("Type 'encrypt' or 'decrypt': ").lower()
+
+output = caesar_cipher(message, shift, mode)
+print("Result:", output)
+
